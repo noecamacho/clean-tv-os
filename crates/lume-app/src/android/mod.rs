@@ -733,7 +733,7 @@ impl Runtime {
     fn prepare_wallpaper(&mut self) {
         if let Some(graphics) = self.graphics.as_mut() {
             if self.shell.app().in_splash() && !graphics.has_wallpaper() {
-                graphics.poll_wallpaper(self.shell.app().config.wallpaper);
+                graphics.poll_wallpaper(self.shell.app().wallpaper_in_use());
             }
         }
     }

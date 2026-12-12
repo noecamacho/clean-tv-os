@@ -85,15 +85,16 @@
     <!-- Home screen editor -->
     <string name="editor_wallpaper">Wallpaper</string>
     <string name="editor_appearance">Appearance</string>
+    <string name="wallpaper_time_of_day">By time of day</string>
+    <string name="wallpaper_mzt_isla">The islands</string>
+    <string name="wallpaper_mzt_faro">View from El Faro</string>
+    <string name="wallpaper_mzt_olas_altas">Olas Altas</string>
+    <string name="wallpaper_mzt_machado">Plazuela Machado</string>
+    <string name="wallpaper_mzt_atardecer">Sunset</string>
+    <string name="wallpaper_mzt_malecon">Malecón</string>
     <string name="wallpaper_cinematic">Beach Cove</string>
     <string name="wallpaper_beach_sunset">Sunset Beach</string>
     <string name="wallpaper_beach_dawn">Dawn Beach</string>
-    <string name="wallpaper_aurora">Aurora</string>
-    <string name="wallpaper_mountain_stars">Mountain valley</string>
-    <string name="wallpaper_misty_forest">Misty forest</string>
-    <string name="wallpaper_glass_facade">Glass Facade</string>
-    <string name="wallpaper_synthwave_grid">Mountain at dusk</string>
-    <string name="wallpaper_mirror_lake">Castle in the mist</string>
     <string name="editor_six_columns">Six icons per row</string>
     <string name="editor_breadcrumb_edit">Edit</string>
     <string name="editor_title">Edit home screen</string>

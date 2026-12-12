@@ -199,7 +199,7 @@ fn fine_detail_energy(luma: &[f32], width: usize, height: usize) -> f64 {
 #[test]
 fn thin_lines_do_not_gain_moire_when_reduced_to_720p() {
     use lume_core::wallpaper::WallpaperId;
-    for id in [WallpaperId::SynthwaveGrid, WallpaperId::GlassFacade] {
+    for id in [WallpaperId::MztFaro, WallpaperId::MztMachado] {
         let Some(pixels) = wallpaper_frame_of(id, 1280, 720) else {
             return;
         };

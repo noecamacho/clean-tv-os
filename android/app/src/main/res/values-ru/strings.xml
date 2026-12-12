@@ -81,15 +81,16 @@
     <!-- Home screen editor -->
     <string name="editor_wallpaper">Обои</string>
     <string name="editor_appearance">Оформление</string>
+    <string name="wallpaper_time_of_day">По времени суток</string>
+    <string name="wallpaper_mzt_isla">Острова</string>
+    <string name="wallpaper_mzt_faro">Вид с маяка Эль-Фаро</string>
+    <string name="wallpaper_mzt_olas_altas">Олас-Альтас</string>
+    <string name="wallpaper_mzt_machado">Пласуэла Мачадо</string>
+    <string name="wallpaper_mzt_atardecer">Закат</string>
+    <string name="wallpaper_mzt_malecon">Малекон</string>
     <string name="wallpaper_cinematic">Бирюзовая бухта</string>
     <string name="wallpaper_beach_sunset">Закатный пляж</string>
     <string name="wallpaper_beach_dawn">Рассветный пляж</string>
-    <string name="wallpaper_aurora">Аврора</string>
-    <string name="wallpaper_mountain_stars">Горная долина</string>
-    <string name="wallpaper_misty_forest">Туманный лес</string>
-    <string name="wallpaper_glass_facade">Стеклянный фасад</string>
-    <string name="wallpaper_synthwave_grid">Гора на закате</string>
-    <string name="wallpaper_mirror_lake">Замок в тумане</string>
     <string name="editor_six_columns">Шесть значков в ряду</string>
     <string name="editor_breadcrumb_edit">Изменить</string>
     <string name="editor_title">Изменить главный экран</string>

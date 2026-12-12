@@ -188,7 +188,7 @@ impl LumeApp {
         p.wallpaper_glass_tinted(
             platter,
             PLATTER_RADIUS,
-            self.config.wallpaper,
+            self.wallpaper_in_use(),
             if self.more_contrast { 70 } else { 196 },
         );
 
@@ -341,7 +341,7 @@ impl LumeApp {
         let capsule_start = p.list.len();
         let focus = self.focus_progress(ids::CONTROL_CENTER).clamp(0.0, 1.0);
         let capsule = STATUS.scaled_about_center(1.0 + 0.06 * focus);
-        p.wallpaper_glass(capsule, capsule.h / 2.0, self.config.wallpaper);
+        p.wallpaper_glass(capsule, capsule.h / 2.0, self.wallpaper_in_use());
         p.list.fill(
             capsule,
             capsule.h / 2.0,

@@ -3,7 +3,7 @@
 use crate::catalog::known::KnownApp;
 use crate::catalog::Catalog;
 use crate::storage::{self, Kv, StorageError};
-use crate::wallpaper::WallpaperId;
+use crate::wallpaper::WallpaperChoice;
 use std::path::Path;
 
 const VERSION: u32 = 1;
@@ -23,7 +23,7 @@ pub struct HomeConfig {
     /// turns that off.
     pub ambient_minutes: u16,
     /// Active wallpaper choice.
-    pub wallpaper: WallpaperId,
+    pub wallpaper: WallpaperChoice,
 }
 
 impl HomeConfig {
@@ -43,7 +43,7 @@ impl HomeConfig {
             favorites: installed.into_iter().take(FIRST_USE_FAVORITES).collect(),
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Cinematic,
+            wallpaper: WallpaperChoice::default(),
         }
     }
 
@@ -125,8 +125,8 @@ impl HomeConfig {
             .unwrap_or(10);
         let wallpaper = kv
             .get("wallpaper")
-            .and_then(WallpaperId::from_str)
-            .unwrap_or(WallpaperId::Aurora);
+            .and_then(WallpaperChoice::from_str)
+            .unwrap_or_default();
         Some(HomeConfig {
             favorites,
             six_columns,
@@ -165,6 +165,7 @@ impl HomeConfig {
 mod tests {
     use super::*;
     use crate::catalog::Discovered;
+    use crate::wallpaper::WallpaperId;
 
     fn catalog(packages: &[&str]) -> Catalog {
         let entries: Vec<Discovered> = packages
@@ -190,7 +191,7 @@ mod tests {
             favorites: vec![NETFLIX.into(), YOUTUBE.into(), SPOTIFY.into()],
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         }
     }
 
@@ -243,7 +244,7 @@ mod tests {
             favorites: ["a", "b", "c", "spotify", "e"].map(String::from).to_vec(),
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         };
         // Spotify, in position 4 (index 3), moves left.
         assert!(config.move_favorite_left(3));
@@ -261,7 +262,7 @@ mod tests {
             favorites: vec!["a".into()],
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         };
         assert!(config.add_favorite("chrome"));
         assert_eq!(config.favorites, ["a", "chrome"]);
@@ -277,7 +278,7 @@ mod tests {
             favorites: (0..11).map(|i| format!("app{i}")).collect(),
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         };
         assert!(!config.favorites_full());
         assert!(config.add_favorite("twelfth"));
@@ -325,7 +326,7 @@ mod tests {
             favorites: vec![],
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         };
         let path = temp("empty");
         config.save(&path).unwrap();
@@ -338,7 +339,7 @@ mod tests {
             favorites: vec![NETFLIX.into()],
             six_columns: true,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::Aurora,
+            wallpaper: WallpaperChoice::TimeOfDay,
         };
         let path = temp("round-favs-true");
         config.save(&path).unwrap();
@@ -406,35 +407,35 @@ mod tests {
             favorites: vec![NETFLIX.into()],
             six_columns: false,
             ambient_minutes: 10,
-            wallpaper: WallpaperId::MirrorLake,
+            wallpaper: WallpaperChoice::Fixed(WallpaperId::MztFaro),
         };
         let path = temp("wallpaper-roundtrip");
         config.save(&path).unwrap();
         assert_eq!(HomeConfig::load(&path), Some(config));
         let text = std::fs::read_to_string(&path).unwrap();
-        assert!(text.contains("wallpaper=mirror_lake"));
+        assert!(text.contains("wallpaper=mzt_faro"));
     }
 
     #[test]
-    fn missing_wallpaper_key_defaults_to_aurora() {
+    fn missing_wallpaper_key_follows_the_time_of_day() {
         let path = temp("missing-wallpaper");
         let mut kv = Kv::new();
         kv.set("favorites", "com.netflix.ninja");
         kv.set("six_columns", "0");
         storage::save(&path, 1, &kv).unwrap();
         let config = HomeConfig::load(&path).unwrap();
-        assert_eq!(config.wallpaper, WallpaperId::Aurora);
+        assert_eq!(config.wallpaper, WallpaperChoice::TimeOfDay);
     }
 
     #[test]
-    fn invalid_wallpaper_key_repairs_to_aurora() {
-        let path = temp("invalid-wallpaper");
+    fn a_retired_wallpaper_falls_back_to_the_time_of_day() {
+        let path = temp("retired-wallpaper");
         let mut kv = Kv::new();
         kv.set("favorites", "com.netflix.ninja");
         kv.set("six_columns", "0");
-        kv.set("wallpaper", "non_existent_wallpaper_id");
+        kv.set("wallpaper", "aurora");
         storage::save(&path, 1, &kv).unwrap();
         let config = HomeConfig::load(&path).unwrap();
-        assert_eq!(config.wallpaper, WallpaperId::Aurora);
+        assert_eq!(config.wallpaper, WallpaperChoice::TimeOfDay);
     }
 }

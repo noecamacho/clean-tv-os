@@ -1,6 +1,6 @@
 # Wiki LLM · HOME
 
-Esta wiki es el contexto de trabajo para otros agentes. Se actualizó el 16 de noviembre de 2026 (HOME 0.9.7) a partir del código local, las specs y las pruebas en la TCL; no sustituye la lectura del código cuando se cambia una función.
+Esta wiki es el contexto de trabajo para otros agentes. Se actualizó el 12 de diciembre de 2026 (HOME 0.9.8) a partir del código local, las specs y las pruebas en la TCL; no sustituye la lectura del código cuando se cambia una función.
 
 ## Ruta de lectura
 

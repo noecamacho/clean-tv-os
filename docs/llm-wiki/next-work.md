@@ -4,7 +4,7 @@
 
 El trabajo vive en `main` de `noecamacho/clean-tv-os`. El APK de `dist/` no se versiona. No hagas commit o push sin que el usuario lo solicite.
 
-## Pendientes verificables (a 2026-11-16, HOME 0.9.7)
+## Pendientes verificables (a 2026-12-12, HOME 0.9.8)
 
 1. **Comprobar con el mando físico y a simple vista**, que nunca se han probado: el botón Home real, el encendido desde reposo y el arranque en frío (¿sigue activo `HomeKeyService`? ¿aparece HOME?), que el deslizador de Brillo se vea cambiar en el panel (por registro y lectura sí cambia), que el temporizador suspenda al vencer, y que el modo ambiente arranque solo tras el tiempo elegido (el salvapantallas de Google TV puede adelantarse).
 2. **Aviso previo del temporizador.** HOME no puede dibujar sobre otra app; haría falta una notificación o una ventana superpuesta con permiso.

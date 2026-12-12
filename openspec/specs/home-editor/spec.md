@@ -60,7 +60,7 @@ O editor SHALL oferecer "Restaurar padrão", que, depois de uma confirmação, d
 - **THEN** nada muda
 
 ### Requirement: Persistência da configuração
-Cada alteração feita no editor (reordenação de favoritos, inclusão/remoção de apps, alternância de favoritos redondos ou seleção de papel de parede) SHALL ser gravada no armazenamento interno antes da próxima interação. A chave `wallpaper` SHALL ser gravada no arquivo `config.v1` com o identificador do papel de parede ativo. Arquivos de versões anteriores ou que não contenham a chave `wallpaper` SHALL ser lidos normalmente, assumindo o papel de parede padrão Aurora.
+Cada alteração feita no editor (reordenação de favoritos, inclusão/remoção de apps, alternância de favoritos redondos ou seleção de papel de parede) SHALL ser gravada no armazenamento interno antes da próxima interação. A chave `wallpaper` SHALL ser gravada no arquivo `config.v1` com o identificador do papel de parede escolhido, ou `time_of_day`. Arquivos de versões anteriores ou que não contenham a chave `wallpaper` SHALL ser lidos normalmente, assumindo o papel de parede conforme a hora.
 
 #### Scenario: Reinício da TV
 - **WHEN** o usuário reordena os favoritos, liga "Favoritos redondos" ou escolhe outro papel de parede e a TV é desligada da tomada e religada
@@ -72,7 +72,7 @@ Cada alteração feita no editor (reordenação de favoritos, inclusão/remoçã
 
 #### Scenario: Arquivo de uma versão com carrossel
 - **WHEN** o arquivo de configuração contém seções, apps do carrossel e intervalo, além dos favoritos
-- **THEN** o lume abre com os mesmos favoritos, na mesma ordem, com "Favoritos redondos" desligado, papel de parede padrão Aurora, e ignora as chaves do carrossel e das seções
+- **THEN** o lume abre com os mesmos favoritos, na mesma ordem, com "Favoritos redondos" desligado, papel de parede conforme a hora, e ignora as chaves do carrossel e das seções
 
 ### Requirement: Botões do modo edição
 O modo edição SHALL exibir no rodapé sob o painel de favoritos apenas o botão secundário "Restaurar padrão", posicionado na margem esquerda com 48 de altura. O botão "Concluído" SHALL NOT existir, pois todas as alterações são persistidas no ato e o botão Voltar do controle remoto é o meio de retorno. Pressionar Baixo a partir da última linha de apps a adicionar SHALL mover o foco para "Restaurar padrão".

@@ -1,13 +1,16 @@
 //! The wallpaper: the single place the renderer gets it from.
 //!
-//! A catalog of 6 high definition wallpapers (1920x1080, lossless QOI) read from the platform's
+//! A catalog of 9 high definition wallpapers (1920x1080, lossless QOI) read from the platform's
 //! assets (the APK's `assets/` on Android, the repository on the desktop), not embedded in the
 //! library: the APK carries one copy of each. Sharp stars drawn as points on top when present.
 
+mod time_of_day;
+
+use crate::clock::WallClock;
 use crate::i18n::StringId;
 use std::sync::OnceLock;
 
-/// Reads a wallpaper asset (a file name such as `aurora-1920x1080.qoi`) from the platform.
+/// Reads a wallpaper asset (a file name such as `mzt_isla-1920x1080.qoi`) from the platform.
 pub type AssetReader = fn(&str) -> Option<Vec<u8>>;
 
 static ASSET_READER: OnceLock<AssetReader> = OnceLock::new();
@@ -177,90 +180,117 @@ pub fn decompress_thumbnails() -> Vec<u8> {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum WallpaperId {
     #[default]
+    MztIsla,
+    MztFaro,
+    MztOlasAltas,
+    MztMachado,
+    MztAtardecer,
+    MztMalecon,
     Cinematic,
     BeachSunset,
     BeachDawn,
-    Aurora,
-    MountainStars,
-    MirrorLake,
-    MistyForest,
-    GlassFacade,
-    SynthwaveGrid,
+}
+
+/// What the user chose in the settings (the `wallpaper` key of `config.v1`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum WallpaperChoice {
+    /// The Mazatlán photo of the moment (see [`time_of_day`]).
+    #[default]
+    TimeOfDay,
+    Fixed(WallpaperId),
+}
+
+impl WallpaperChoice {
+    /// All choices, in the order of the settings list.
+    pub fn all() -> impl Iterator<Item = WallpaperChoice> {
+        std::iter::once(WallpaperChoice::TimeOfDay)
+            .chain(WallpaperId::ALL.into_iter().map(WallpaperChoice::Fixed))
+    }
+
+    /// The wallpaper to draw at the time `clock` shows.
+    pub fn wallpaper_at(self, clock: &WallClock) -> WallpaperId {
+        match self {
+            WallpaperChoice::TimeOfDay => time_of_day::wallpaper_at(clock),
+            WallpaperChoice::Fixed(id) => id,
+        }
+    }
+
+    pub const fn as_str(&self) -> &'static str {
+        match self {
+            WallpaperChoice::TimeOfDay => "time_of_day",
+            WallpaperChoice::Fixed(id) => id.as_str(),
+        }
+    }
+
+    #[allow(clippy::should_implement_trait)]
+    pub fn from_str(s: &str) -> Option<WallpaperChoice> {
+        WallpaperChoice::all().find(|choice| choice.as_str() == s)
+    }
+
+    pub const fn title_string_id(&self) -> StringId {
+        match self {
+            WallpaperChoice::TimeOfDay => StringId::WallpaperTimeOfDay,
+            WallpaperChoice::Fixed(id) => id.title_string_id(),
+        }
+    }
 }
 
 impl WallpaperId {
     /// All wallpapers in catalog display order.
     pub const ALL: [WallpaperId; 9] = [
+        WallpaperId::MztIsla,
+        WallpaperId::MztFaro,
+        WallpaperId::MztOlasAltas,
+        WallpaperId::MztMachado,
+        WallpaperId::MztAtardecer,
+        WallpaperId::MztMalecon,
         WallpaperId::Cinematic,
         WallpaperId::BeachSunset,
         WallpaperId::BeachDawn,
-        WallpaperId::Aurora,
-        WallpaperId::MountainStars,
-        WallpaperId::MirrorLake,
-        WallpaperId::MistyForest,
-        WallpaperId::GlassFacade,
-        WallpaperId::SynthwaveGrid,
     ];
 
-    /// The 0-based index of this wallpaper in the catalog (0 to 5).
+    /// The 0-based index of this wallpaper in the catalog.
     pub const fn index(&self) -> usize {
         match self {
-            WallpaperId::Cinematic => 0,
-            WallpaperId::BeachSunset => 1,
-            WallpaperId::BeachDawn => 2,
-            WallpaperId::Aurora => 3,
-            WallpaperId::MountainStars => 4,
-            WallpaperId::MirrorLake => 5,
-            WallpaperId::MistyForest => 6,
-            WallpaperId::GlassFacade => 7,
-            WallpaperId::SynthwaveGrid => 8,
+            WallpaperId::MztIsla => 0,
+            WallpaperId::MztFaro => 1,
+            WallpaperId::MztOlasAltas => 2,
+            WallpaperId::MztMachado => 3,
+            WallpaperId::MztAtardecer => 4,
+            WallpaperId::MztMalecon => 5,
+            WallpaperId::Cinematic => 6,
+            WallpaperId::BeachSunset => 7,
+            WallpaperId::BeachDawn => 8,
         }
     }
 
     /// The string identifier stored in configuration (`config.v1`).
     pub const fn as_str(&self) -> &'static str {
         match self {
+            WallpaperId::MztIsla => "mzt_isla",
+            WallpaperId::MztFaro => "mzt_faro",
+            WallpaperId::MztOlasAltas => "mzt_olas_altas",
+            WallpaperId::MztMachado => "mzt_machado",
+            WallpaperId::MztAtardecer => "mzt_atardecer",
+            WallpaperId::MztMalecon => "mzt_malecon",
             WallpaperId::Cinematic => "cinematic",
             WallpaperId::BeachSunset => "beach_sunset",
             WallpaperId::BeachDawn => "beach_dawn",
-            WallpaperId::Aurora => "aurora",
-            WallpaperId::MountainStars => "mountain_stars",
-            WallpaperId::MirrorLake => "mirror_lake",
-            WallpaperId::MistyForest => "misty_forest",
-            WallpaperId::GlassFacade => "glass_facade",
-            WallpaperId::SynthwaveGrid => "synthwave_grid",
-        }
-    }
-
-    /// Parses a string identifier from configuration.
-    #[allow(clippy::should_implement_trait)]
-    pub fn from_str(s: &str) -> Option<WallpaperId> {
-        match s {
-            "cinematic" => Some(WallpaperId::Cinematic),
-            "beach_sunset" => Some(WallpaperId::BeachSunset),
-            "beach_dawn" => Some(WallpaperId::BeachDawn),
-            "aurora" => Some(WallpaperId::Aurora),
-            "mountain_stars" => Some(WallpaperId::MountainStars),
-            "mirror_lake" => Some(WallpaperId::MirrorLake),
-            "misty_forest" => Some(WallpaperId::MistyForest),
-            "glass_facade" => Some(WallpaperId::GlassFacade),
-            "synthwave_grid" => Some(WallpaperId::SynthwaveGrid),
-            _ => None,
         }
     }
 
     /// The localized name string ID.
     pub const fn title_string_id(&self) -> StringId {
         match self {
+            WallpaperId::MztIsla => StringId::WallpaperMztIsla,
+            WallpaperId::MztFaro => StringId::WallpaperMztFaro,
+            WallpaperId::MztOlasAltas => StringId::WallpaperMztOlasAltas,
+            WallpaperId::MztMachado => StringId::WallpaperMztMachado,
+            WallpaperId::MztAtardecer => StringId::WallpaperMztAtardecer,
+            WallpaperId::MztMalecon => StringId::WallpaperMztMalecon,
             WallpaperId::Cinematic => StringId::WallpaperCinematic,
             WallpaperId::BeachSunset => StringId::WallpaperBeachSunset,
             WallpaperId::BeachDawn => StringId::WallpaperBeachDawn,
-            WallpaperId::Aurora => StringId::WallpaperAurora,
-            WallpaperId::MountainStars => StringId::WallpaperMountainStars,
-            WallpaperId::MirrorLake => StringId::WallpaperMirrorLake,
-            WallpaperId::MistyForest => StringId::WallpaperMistyForest,
-            WallpaperId::GlassFacade => StringId::WallpaperGlassFacade,
-            WallpaperId::SynthwaveGrid => StringId::WallpaperSynthwaveGrid,
         }
     }
 
@@ -280,18 +310,66 @@ impl WallpaperId {
     /// The wallpaper metadata, RGB buffer and stars.
     pub fn wallpaper(&self) -> &'static Wallpaper {
         match self {
+            WallpaperId::MztIsla => &MZT_ISLA,
+            WallpaperId::MztFaro => &MZT_FARO,
+            WallpaperId::MztOlasAltas => &MZT_OLAS_ALTAS,
+            WallpaperId::MztMachado => &MZT_MACHADO,
+            WallpaperId::MztAtardecer => &MZT_ATARDECER,
+            WallpaperId::MztMalecon => &MZT_MALECON,
             WallpaperId::Cinematic => &CINEMATIC,
             WallpaperId::BeachSunset => &BEACH_SUNSET,
             WallpaperId::BeachDawn => &BEACH_DAWN,
-            WallpaperId::Aurora => &AURORA,
-            WallpaperId::MountainStars => &MOUNTAIN_STARS,
-            WallpaperId::MirrorLake => &MIRROR_LAKE,
-            WallpaperId::MistyForest => &MISTY_FOREST,
-            WallpaperId::GlassFacade => &GLASS_FACADE,
-            WallpaperId::SynthwaveGrid => &SYNTHWAVE_GRID,
         }
     }
 }
+
+static MZT_ISLA: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_isla-1920x1080.qoi",
+    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_mzt_isla_stars.rs")),
+};
+
+static MZT_FARO: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_faro-1920x1080.qoi",
+    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_mzt_faro_stars.rs")),
+};
+
+static MZT_OLAS_ALTAS: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_olas_altas-1920x1080.qoi",
+    stars: include!(concat!(
+        env!("OUT_DIR"),
+        "/wallpaper_mzt_olas_altas_stars.rs"
+    )),
+};
+
+static MZT_MACHADO: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_machado-1920x1080.qoi",
+    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_mzt_machado_stars.rs")),
+};
+
+static MZT_ATARDECER: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_atardecer-1920x1080.qoi",
+    stars: include!(concat!(
+        env!("OUT_DIR"),
+        "/wallpaper_mzt_atardecer_stars.rs"
+    )),
+};
+
+static MZT_MALECON: Wallpaper = Wallpaper {
+    width: WIDTH,
+    height: HEIGHT,
+    asset: "mzt_malecon-1920x1080.qoi",
+    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_mzt_malecon_stars.rs")),
+};
 
 static CINEMATIC: Wallpaper = Wallpaper {
     width: WIDTH,
@@ -312,54 +390,6 @@ static BEACH_DAWN: Wallpaper = Wallpaper {
     height: HEIGHT,
     asset: "beach_dawn-1920x1080.qoi",
     stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_beach_dawn_stars.rs")),
-};
-
-static AURORA: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "aurora-1920x1080.qoi",
-    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_aurora_stars.rs")),
-};
-
-static MOUNTAIN_STARS: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "mountain_stars-1920x1080.qoi",
-    stars: include!(concat!(
-        env!("OUT_DIR"),
-        "/wallpaper_mountain_stars_stars.rs"
-    )),
-};
-
-static MIRROR_LAKE: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "mirror_lake-1920x1080.qoi",
-    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_mirror_lake_stars.rs")),
-};
-
-static MISTY_FOREST: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "misty_forest-1920x1080.qoi",
-    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_misty_forest_stars.rs")),
-};
-
-static GLASS_FACADE: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "glass_facade-1920x1080.qoi",
-    stars: include!(concat!(env!("OUT_DIR"), "/wallpaper_glass_facade_stars.rs")),
-};
-
-static SYNTHWAVE_GRID: Wallpaper = Wallpaper {
-    width: WIDTH,
-    height: HEIGHT,
-    asset: "synthwave_grid-1920x1080.qoi",
-    stars: include!(concat!(
-        env!("OUT_DIR"),
-        "/wallpaper_synthwave_grid_stars.rs"
-    )),
 };
 
 /// The default wallpaper.
@@ -456,7 +486,7 @@ mod tests {
     #[test]
     fn the_cache_misses_then_hits_and_keeps_the_same_image() {
         let dir = temp_dir("hit");
-        let w = WallpaperId::Aurora.wallpaper();
+        let w = WallpaperId::MztIsla.wallpaper();
         assert!(cache_files(&dir).is_empty());
         let first = w.load_rgb_cached(Some(&dir), "1.0").unwrap();
         assert_eq!(cache_files(&dir).len(), 1, "the decoded image is kept");
@@ -469,25 +499,25 @@ mod tests {
     #[test]
     fn choosing_another_wallpaper_or_version_leaves_only_the_active_file() {
         let dir = temp_dir("swap");
-        WallpaperId::Aurora
+        WallpaperId::MztIsla
             .wallpaper()
             .load_rgb_cached(Some(&dir), "1.0")
             .unwrap();
-        WallpaperId::MirrorLake
+        WallpaperId::MztMalecon
             .wallpaper()
             .load_rgb_cached(Some(&dir), "1.0")
             .unwrap();
         assert_eq!(
             cache_files(&dir),
-            ["wallpaper-mirror_lake-1920x1080.qoi-1.0.rgb"]
+            ["wallpaper-mzt_malecon-1920x1080.qoi-1.0.rgb"]
         );
-        WallpaperId::MirrorLake
+        WallpaperId::MztMalecon
             .wallpaper()
             .load_rgb_cached(Some(&dir), "1.1")
             .unwrap();
         assert_eq!(
             cache_files(&dir),
-            ["wallpaper-mirror_lake-1920x1080.qoi-1.1.rgb"]
+            ["wallpaper-mzt_malecon-1920x1080.qoi-1.1.rgb"]
         );
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -495,7 +525,7 @@ mod tests {
     #[test]
     fn a_broken_or_missing_cache_is_made_again_and_no_cache_dir_still_works() {
         let dir = temp_dir("broken");
-        let w = WallpaperId::GlassFacade.wallpaper();
+        let w = WallpaperId::MztFaro.wallpaper();
         std::fs::write(w.cache_file(&dir, "1.0"), b"cut short").unwrap();
         let rgb = w.load_rgb_cached(Some(&dir), "1.0").unwrap();
         assert_eq!(rgb.len(), 1920 * 1080 * 3);
@@ -513,11 +543,11 @@ mod tests {
     }
 
     #[test]
-    fn wallpaper_id_string_round_trip() {
-        for id in WallpaperId::ALL {
-            let s = id.as_str();
-            assert_eq!(WallpaperId::from_str(s), Some(id));
+    fn wallpaper_choice_string_round_trip() {
+        assert_eq!(WallpaperChoice::all().count(), WallpaperId::ALL.len() + 1);
+        for choice in WallpaperChoice::all() {
+            assert_eq!(WallpaperChoice::from_str(choice.as_str()), Some(choice));
         }
-        assert_eq!(WallpaperId::from_str("unknown"), None);
+        assert_eq!(WallpaperChoice::from_str("unknown"), None);
     }
 }

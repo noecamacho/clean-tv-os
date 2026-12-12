@@ -14,18 +14,18 @@ TCL 55Q5K, Google TV con Android 14/API 34 desde la actualización del 2026-11-1
 cd ~/Projects/clean-tv-os
 docker run --rm -v "$PWD:/src" -w /src lume-toolchain:latest sh -lc 'cargo fmt --all && cargo test -q -p lume-core'
 set -a; source ~/Projects/.clean-tv-os-private/signing/credentials.env; set +a
-LUME_VERSION_NAME=v0.9.7-tvos scripts/container-build.sh release
-uv run python scripts/verify-apk.py dist/lume-0.9.7-tvos-release.apk
+LUME_VERSION_NAME=v0.9.8-tvos scripts/container-build.sh release
+uv run python scripts/verify-apk.py dist/lume-0.9.8-tvos-release.apk
 ```
 
-Para un cambio nuevo, aumenta la versión por encima de 907 en `LUME_VERSION_NAME`. El script empaqueta ARMv7 y ARM64 y genera APK/AAB en `dist/`. Comprueba que muestra firma de release; sin `LUME_KEYSTORE` produce un APK firmado con la clave de debug, que no actualiza la instalación actual. `dist/` está ignorado por Git: el APK final se copió localmente, pero otros agentes deben reconstruirlo si clonan el repositorio.
+Para un cambio nuevo, aumenta la versión por encima de 908 en `LUME_VERSION_NAME`. El script empaqueta ARMv7 y ARM64 y genera APK/AAB en `dist/`. Comprueba que muestra firma de release; sin `LUME_KEYSTORE` produce un APK firmado con la clave de debug, que no actualiza la instalación actual. `dist/` está ignorado por Git: el APK final se copió localmente, pero otros agentes deben reconstruirlo si clonan el repositorio.
 
 ## ADB y pruebas manuales
 
 ```sh
 adb connect 192.168.0.229:5555
 adb -s 192.168.0.229:5555 devices
-adb -s 192.168.0.229:5555 install -r dist/lume-0.9.7-tvos-release.apk
+adb -s 192.168.0.229:5555 install -r dist/lume-0.9.8-tvos-release.apk
 adb -s 192.168.0.229:5555 shell am start -n app.lume.tv/.LumeActivity
 adb -s 192.168.0.229:5555 shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
 adb -s 192.168.0.229:5555 exec-out screencap -p > /tmp/home-check.png
@@ -45,6 +45,8 @@ adb -s 192.168.0.229:5555 shell settings put secure accessibility_enabled 1
 # Volver a Google TV
 adb -s 192.168.0.229:5555 shell settings put secure enabled_accessibility_services null
 ```
+
+Instalar una versión nueva con `adb install -r` apaga el servicio (comprobado el 2026-12-12 al pasar a 0.9.8: `accessibility_enabled` en 0 y el servicio en «Crashed services»; `AUTO_START` se conserva): después de cada instalación pon la lista en `null` y repite los dos últimos comandos de activación.
 
 También se puede apagar en Ajustes > Sistema > Accesibilidad > HOME. `adb shell input keyevent KEYCODE_HOME` **no** pasa por el filtro de accesibilidad y siempre abre Google TV; para probar sin el mando usa `adb shell uinput` con un dispositivo virtual (KEY_HOMEPAGE = 172). La actualización de firmware a Android 14 (`UTT2.250416.001`, 2026-11-15) borró la autorización ADB de la Mac y dejó el app-op, ahora llamado `AUTO_START`, en `ignore`; hubo que aceptar de nuevo la depuración en la tele y repetir el primer comando. Apps deshabilitadas, DNS privado y app-ops de `com.tcl.ttvs` sobrevivieron. Comprobado el 2026-11-11 y el 2026-11-15 con uinput; encendido desde reposo y reinicio en frío sin comprobar, y el firmware puede desactivar el servicio por su cuenta.
 

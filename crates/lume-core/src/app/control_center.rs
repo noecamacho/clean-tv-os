@@ -217,7 +217,7 @@ impl LumeApp {
 
     /// The glass of a control, white once it has the focus as every focused control of tvOS.
     fn control_surface(&self, p: &mut Painter, rect: Rect, radius: f32, focus: f32) {
-        p.wallpaper_glass(rect, radius, self.config.wallpaper);
+        p.wallpaper_glass(rect, radius, self.wallpaper_in_use());
         p.list.fill(
             rect,
             radius,

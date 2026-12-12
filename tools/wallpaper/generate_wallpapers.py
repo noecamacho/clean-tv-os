@@ -26,7 +26,9 @@ from PIL import Image
 WIDTH, HEIGHT = 1920, 1080
 
 # Catalog order (the order of `WallpaperId::ALL`). The default is the first.
-CATALOG = ["cinematic", "beach_sunset", "beach_dawn", "aurora", "mountain_stars", "mirror_lake", "misty_forest", "glass_facade", "synthwave_grid"]
+# The masters of the six wallpapers retired in 0.9.8 (aurora, mountain_stars, mirror_lake, misty_forest,
+# glass_facade, synthwave_grid) stay in masters/ but are not built.
+CATALOG = ["mzt_isla", "mzt_faro", "mzt_olas_altas", "mzt_machado", "mzt_atardecer", "mzt_malecon", "cinematic", "beach_sunset", "beach_dawn"]
 
 # Fake Full HD detector: the mean absolute luminance error (0-255) between the 1920x1080 image and the
 # same image reduced to 1280x720 and enlarged back. An enlarged 720p image has no detail above that

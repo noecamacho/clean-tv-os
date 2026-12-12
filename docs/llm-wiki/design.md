@@ -4,7 +4,7 @@
 
 Referencias: la [presentación práctica de tvOS 26 en AppleInsider](https://appleinsider.com/articles/25/06/10/tvos-26-hands-on-sleek-liquid-glass-redesign-new-control-center-and-more) y el repositorio TV Home, registrado en `references.md`. La composición usa la playa a pantalla completa, una barra translúcida en la parte superior, estante de apps bajo, contorno claro en el elemento enfocado y un panel de control en el extremo derecho. Son interpretaciones propias de imágenes públicas, no assets ni código de Apple.
 
-La implementación usa el fondo QOI ya cargado como fuente de una muestra con refracción en los bordes, gradientes semitransparentes, borde blanco fino y tintes oscuros para legibilidad. Los tres fondos de playa son originales de esta variante; sus estrellas/metadatos acompañan los QOI. La fuente de iconos Lucide se reduce con `scripts/subset-fonts.py`.
+La implementación usa el fondo QOI ya cargado como fuente de una muestra con refracción en los bordes, gradientes semitransparentes, borde blanco fino y tintes oscuros para legibilidad. Los fondos son seis fotos de Mazatlán y tres playas generadas para esta variante; sus estrellas/metadatos acompañan los QOI. La fuente de iconos Lucide se reduce con `scripts/subset-fonts.py`.
 
 Capturas de referencia tomadas en la TCL: [Home](images/home-tcl.png), [barra superior](images/topbar-tcl.png) y [Centro de control final](images/control-center-tcl.png). Para una evaluación visual, abre las imágenes originales a resolución completa; el Centro de control final incluye la etiqueta española completa «Modo ambiente».
 

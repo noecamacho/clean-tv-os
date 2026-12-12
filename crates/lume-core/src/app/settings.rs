@@ -106,6 +106,11 @@ impl LumeApp {
         self.focus.set_rows(vec![]);
     }
 
+    /// The wallpaper of the user's choice at this moment.
+    pub fn wallpaper_in_use(&self) -> crate::wallpaper::WallpaperId {
+        self.config.wallpaper.wallpaper_at(&self.clock)
+    }
+
     /// The wallpaper the screen shows: on the list of wallpapers, the one with the focus, so the
     /// whole screen is its preview.
     pub(super) fn wallpaper_on_screen(&self) -> crate::wallpaper::WallpaperId {
@@ -114,12 +119,10 @@ impl LumeApp {
             .then(|| self.focus.current_id())
             .flatten()
             .and_then(|id| id.checked_sub(WALLPAPER_ROW))
-            .and_then(|index| {
-                crate::wallpaper::WallpaperId::ALL
-                    .get(index as usize)
-                    .copied()
-            });
-        previewed.unwrap_or(self.config.wallpaper)
+            .and_then(|index| crate::wallpaper::WallpaperChoice::all().nth(index as usize));
+        previewed
+            .unwrap_or(self.config.wallpaper)
+            .wallpaper_at(&self.clock)
     }
 
     /// Whether the picture behind the settings is the preview of a wallpaper, left undimmed.
@@ -180,14 +183,13 @@ impl LumeApp {
                     }),
                 ),
             ],
-            SettingsPage::Wallpaper => crate::wallpaper::WallpaperId::ALL
-                .iter()
+            SettingsPage::Wallpaper => crate::wallpaper::WallpaperChoice::all()
                 .enumerate()
-                .map(|(index, id)| {
+                .map(|(index, choice)| {
                     row(
                         WALLPAPER_ROW + index as u32,
-                        id.title_string_id(),
-                        Mark::Check(*id == self.config.wallpaper),
+                        choice.title_string_id(),
+                        Mark::Check(choice == self.config.wallpaper),
                     )
                 })
                 .collect(),
@@ -258,7 +260,7 @@ impl LumeApp {
                 Color::WHITE,
             );
         } else {
-            p.wallpaper_glass(EMBLEM, 56.0, self.config.wallpaper);
+            p.wallpaper_glass(EMBLEM, 56.0, self.wallpaper_in_use());
             p.list.fill(
                 EMBLEM,
                 56.0,
@@ -407,9 +409,10 @@ impl LumeApp {
             }
             ITEM_WALLPAPER => {
                 self.settings_page = SettingsPage::Wallpaper;
-                self.pending_focus = Some(PendingFocus::Id(
-                    WALLPAPER_ROW + self.config.wallpaper.index() as u32,
-                ));
+                let chosen = crate::wallpaper::WallpaperChoice::all()
+                    .position(|choice| choice == self.config.wallpaper)
+                    .unwrap_or(0);
+                self.pending_focus = Some(PendingFocus::Id(WALLPAPER_ROW + chosen as u32));
                 vec![]
             }
             HOME_SIX => {
@@ -439,9 +442,9 @@ impl LumeApp {
             }],
             ITEM_ANDROID => vec![Effect::OpenAndroidSettings],
             id if id >= WALLPAPER_ROW => {
-                match crate::wallpaper::WallpaperId::ALL.get((id - WALLPAPER_ROW) as usize) {
+                match crate::wallpaper::WallpaperChoice::all().nth((id - WALLPAPER_ROW) as usize) {
                     Some(wallpaper) => {
-                        self.config.wallpaper = *wallpaper;
+                        self.config.wallpaper = wallpaper;
                         vec![Effect::SaveConfig]
                     }
                     None => vec![],

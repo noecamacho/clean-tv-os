@@ -58,6 +58,23 @@ Los cambios de HOME, del más reciente al más antiguo. El formato sigue
 - `scripts/webos-build.sh` funciona en Linux x86_64 y `scripts/lg-key.sh` usa la clave propia si
   no está `oled_root`.
 
+## [0.9.8] - 2026-12-12
+
+### Añadido
+
+- **Seis fotos reales de Mazatlán** como fondos: Las islas, Vista desde El Faro, Olas Altas,
+  Plazuela Machado, Atardecer y Malecón. Autor, fuente y licencia de cada una en `docs/wallpaper.md`.
+- **Fondo «Según la hora»**, la opción predeterminada: HOME muestra la foto de Mazatlán que
+  corresponde al amanecer, la mañana, el mediodía, la tarde, el atardecer o la noche, con la hora de
+  la tele y la salida y puesta del sol de Mazatlán calculadas sin red. Cambia sola con HOME abierto.
+  Ajustes › Fondo de pantalla permite seguir fijando uno.
+
+### Eliminado
+
+- Los seis fondos heredados (Aurora, Valle entre montañas, Castillo en la niebla, Bosque brumoso,
+  Fachada de Cristal y Montaña al atardecer) salen del APK; sus masters siguen en el repositorio.
+  Quien tuviera uno elegido pasa a «Según la hora».
+
 ## [0.9.7] - 2026-11-15
 
 ### Corregido

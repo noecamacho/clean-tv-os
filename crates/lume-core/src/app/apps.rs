@@ -221,7 +221,7 @@ impl LumeApp {
         p.list.pop_clip();
 
         self.fade_tab_content(p);
-        topbar::draw_glass_bar(p, self.config.wallpaper, true);
+        topbar::draw_glass_bar(p, self.wallpaper_in_use(), true);
         let progress = |id: u32| self.focus_progress(id);
         TopBar {
             tabs: &tabs,

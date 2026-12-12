@@ -81,15 +81,16 @@
     <!-- Home screen editor -->
     <string name="editor_wallpaper">Fondo de pantalla</string>
     <string name="editor_appearance">Apariencia</string>
+    <string name="wallpaper_time_of_day">Según la hora</string>
+    <string name="wallpaper_mzt_isla">Las islas</string>
+    <string name="wallpaper_mzt_faro">Vista desde El Faro</string>
+    <string name="wallpaper_mzt_olas_altas">Olas Altas</string>
+    <string name="wallpaper_mzt_machado">Plazuela Machado</string>
+    <string name="wallpaper_mzt_atardecer">Atardecer</string>
+    <string name="wallpaper_mzt_malecon">Malecón</string>
     <string name="wallpaper_cinematic">Cala turquesa</string>
     <string name="wallpaper_beach_sunset">Playa al atardecer</string>
     <string name="wallpaper_beach_dawn">Playa al amanecer</string>
-    <string name="wallpaper_aurora">Aurora</string>
-    <string name="wallpaper_mountain_stars">Valle entre montañas</string>
-    <string name="wallpaper_misty_forest">Bosque brumoso</string>
-    <string name="wallpaper_glass_facade">Fachada de Cristal</string>
-    <string name="wallpaper_synthwave_grid">Montaña al atardecer</string>
-    <string name="wallpaper_mirror_lake">Castillo en la niebla</string>
     <string name="editor_six_columns">Seis iconos por fila</string>
     <string name="editor_breadcrumb_edit">Editar</string>
     <string name="editor_title">Editar pantalla de inicio</string>

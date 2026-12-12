@@ -518,7 +518,7 @@ mod tv {
 
         fn prepare_wallpaper(&mut self) {
             if self.shell.app().in_splash() && !self.backend.has_wallpaper() {
-                let id = self.shell.app().config.wallpaper;
+                let id = self.shell.app().wallpaper_in_use();
                 self.backend.poll_wallpaper(id);
             }
         }

@@ -16,6 +16,11 @@ impl WallClock {
         (self.unix_secs as i64 + i64::from(self.utc_offset_secs)).max(0) as u64
     }
 
+    /// Local date, as days since the Unix epoch.
+    pub fn local_day(&self) -> u64 {
+        self.local_secs() / 86_400
+    }
+
     /// Local hour (0 to 23) and minute.
     pub fn hour_minute(&self) -> (u32, u32) {
         let seconds_of_day = self.local_secs() % 86_400;

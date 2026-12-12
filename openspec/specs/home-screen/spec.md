@@ -8,15 +8,15 @@ The Home screen presents original beach artwork and a five-column grid of instal
 
 ### Beach hero
 
-Home SHALL draw the selected wallpaper edge to edge, without a fictional feature title or launcher wordmark. Beach Cove is the default; Sunset Beach and Dawn Beach are available in the wallpaper picker. Wallpaper labels SHALL use the system language selected through Android locales.
+Home SHALL draw the selected wallpaper edge to edge, without a fictional feature title or launcher wordmark. By default it is the Mazatlán photo for the time of day (see `wallpaper`); the six photos and three generated beaches are available as fixed choices in the wallpaper picker. Wallpaper labels SHALL use the system language selected through Android locales.
 
 #### Scenario: Spanish television
 - **WHEN** the preferred locale is Spanish
-- **THEN** the default wallpaper label reads “Cala turquesa” in the picker and no branding covers the beach on Home
+- **THEN** the default wallpaper choice reads “Según la hora” in the picker and no branding covers the picture on Home
 
 #### Scenario: English television
 - **WHEN** the preferred locale is English
-- **THEN** the default wallpaper label reads “Beach Cove” in the picker and no branding covers the beach on Home
+- **THEN** the default wallpaper choice reads “By time of day” in the picker and no branding covers the picture on Home
 
 #### Scenario: Alternate wallpaper
 - **WHEN** the user selects another wallpaper
@@ -100,7 +100,7 @@ Whenever HOME leaves the screen (another app opens, or the TV sleeps) it SHALL b
 
 ### HOME settings
 
-HOME's settings SHALL be laid out as tvOS Settings: the title centred at the top, a glass emblem at the left with the installed version under it, and a list of rows at the right whose focused row turns white with dark content, grows slightly and casts a shadow. The list SHALL offer Home screen, Wallpaper, key mapping, TV information and About, and, under a "TV settings" heading, picture, sound, network and all Android settings, which open the TV's own screens. Home screen SHALL be a page with the six-per-row switch, changed in place with OK, and the entry to the editor of the main row. Wallpaper SHALL be a page listing every wallpaper with a mark on the current one; while it is open the whole screen SHALL show, undimmed, the wallpaper of the focused row, and OK SHALL choose it. Back on a page SHALL return to the row that opened it, and Back on the list SHALL return to Home. The statistics panel of `device-stats` and the settings layout of `launcher-shell` no longer apply to this fork.
+HOME's settings SHALL be laid out as tvOS Settings: the title centred at the top, a glass emblem at the left with the installed version under it, and a list of rows at the right whose focused row turns white with dark content, grows slightly and casts a shadow. The list SHALL offer Home screen, Wallpaper, key mapping, TV information and About, and, under a "TV settings" heading, picture, sound, network and all Android settings, which open the TV's own screens. Home screen SHALL be a page with the six-per-row switch, changed in place with OK, and the entry to the editor of the main row. Wallpaper SHALL be a page listing the time of day and then every wallpaper, with a mark on the current choice; while it is open the whole screen SHALL show, undimmed, the wallpaper of the focused row, and OK SHALL choose it. Back on a page SHALL return to the row that opened it, and Back on the list SHALL return to Home. The statistics panel of `device-stats` and the settings layout of `launcher-shell` no longer apply to this fork.
 
 #### Scenario: Wallpaper preview
 - **WHEN** the user opens Wallpaper and moves the focus to another row

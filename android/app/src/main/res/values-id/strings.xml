@@ -81,15 +81,16 @@
     <!-- Home screen editor -->
     <string name="editor_wallpaper">Wallpaper</string>
     <string name="editor_appearance">Tampilan</string>
+    <string name="wallpaper_time_of_day">Sesuai waktu</string>
+    <string name="wallpaper_mzt_isla">Kepulauan</string>
+    <string name="wallpaper_mzt_faro">Pemandangan dari El Faro</string>
+    <string name="wallpaper_mzt_olas_altas">Olas Altas</string>
+    <string name="wallpaper_mzt_machado">Plazuela Machado</string>
+    <string name="wallpaper_mzt_atardecer">Matahari terbenam</string>
+    <string name="wallpaper_mzt_malecon">Malecón</string>
     <string name="wallpaper_cinematic">Teluk pirus</string>
     <string name="wallpaper_beach_sunset">Pantai senja</string>
     <string name="wallpaper_beach_dawn">Pantai fajar</string>
-    <string name="wallpaper_aurora">Aurora</string>
-    <string name="wallpaper_mountain_stars">Lembah pegunungan</string>
-    <string name="wallpaper_misty_forest">Hutan berkabut</string>
-    <string name="wallpaper_glass_facade">Fasad Kaca</string>
-    <string name="wallpaper_synthwave_grid">Gunung saat senja</string>
-    <string name="wallpaper_mirror_lake">Kastil berkabut</string>
     <string name="editor_six_columns">Enam ikon per baris</string>
     <string name="editor_breadcrumb_edit">Ubah</string>
     <string name="editor_title">Ubah layar beranda</string>

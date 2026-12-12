@@ -165,7 +165,7 @@ impl DisplayList {
     }
 
     pub fn wallpaper(&mut self, dest: Rect, uv: Rect, color: Color) {
-        self.wallpaper_with_id(dest, uv, color, WallpaperId::Aurora);
+        self.wallpaper_with_id(dest, uv, color, WallpaperId::default());
     }
 
     pub fn wallpaper_with_id(&mut self, dest: Rect, uv: Rect, color: Color, id: WallpaperId) {

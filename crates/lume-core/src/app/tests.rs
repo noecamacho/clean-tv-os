@@ -5,6 +5,7 @@ use crate::catalog::Discovered;
 use crate::display::Display;
 use crate::render::DisplayList;
 use crate::text::TextEngine;
+use crate::wallpaper::{WallpaperChoice, WallpaperId};
 
 const NETFLIX: &str = "com.netflix.ninja";
 const YOUTUBE: &str = "com.google.android.youtube.tv";
@@ -419,14 +420,35 @@ fn the_settings_pages_open_from_their_rows_and_back_returns_to_them() {
     // Wallpaper: the screen previews the row with the focus, and OK chooses it.
     press_on(&mut rig, ids::SETTINGS_BASE + 4);
     let chosen = rig.app.config.wallpaper;
+    let shown = rig.app.wallpaper_on_screen();
     rig.press(Key::Down);
     rig.frame();
-    assert_ne!(rig.app.wallpaper_on_screen(), chosen);
+    assert_ne!(rig.app.wallpaper_on_screen(), shown);
     assert_eq!(rig.press(Key::Ok), vec![Effect::SaveConfig]);
     assert_ne!(rig.app.config.wallpaper, chosen);
     rig.press(Key::Back);
     assert_eq!(rig.focused(), Some(ids::SETTINGS_BASE + 4));
-    assert_eq!(rig.app.wallpaper_on_screen(), rig.app.config.wallpaper);
+    assert_eq!(
+        WallpaperChoice::Fixed(rig.app.wallpaper_on_screen()),
+        rig.app.config.wallpaper
+    );
+}
+
+#[test]
+fn the_wallpaper_follows_the_clock_while_the_screen_is_idle_unless_one_is_fixed() {
+    let mut rig = Rig::new();
+    let drawn = |rig: &mut Rig| rig.frame().wallpaper_id();
+    rig.app.clock.unix_secs = 20_799 * 86_400 + 10 * 3600 + 59 * 60;
+    rig.app.clock.utc_offset_secs = 0;
+    assert_eq!(drawn(&mut rig), Some(WallpaperId::MztFaro));
+    // The frame the minute asks for is already the next photo.
+    assert_eq!(rig.app.clock.millis_to_next_minute(), 60_000);
+    rig.app.clock.unix_secs += 60;
+    assert_eq!(drawn(&mut rig), Some(WallpaperId::MztOlasAltas));
+    rig.app.config.wallpaper = WallpaperChoice::Fixed(WallpaperId::BeachDawn);
+    assert_eq!(drawn(&mut rig), Some(WallpaperId::BeachDawn));
+    rig.app.clock.unix_secs += 8 * 3600;
+    assert_eq!(drawn(&mut rig), Some(WallpaperId::BeachDawn));
 }
 
 #[test]

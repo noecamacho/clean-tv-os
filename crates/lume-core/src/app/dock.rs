@@ -263,7 +263,7 @@ impl LumeApp {
 
     /// Draws the bar, the icons and the name bubble.
     pub(super) fn draw_dock(&mut self, p: &mut Painter, items: &[DockItem], layout: &DockLayout) {
-        p.wallpaper_glass(layout.bar, 28.0, self.config.wallpaper);
+        p.wallpaper_glass(layout.bar, 28.0, self.wallpaper_in_use());
         let bar = p.style(&THEME.dock, StateFlags::NONE);
         p.draw_box(layout.bar, &bar);
         // A narrow reflected edge keeps the translucent dock legible over bright wallpaper.
